@@ -770,6 +770,10 @@ const osakaShopGroups = [
         name: "MOMOTARO JEANS OSAKA",
         address: "1-12-10 Kitahorie, Nishi Ward, Osaka, 550-0014, Japan",
       },
+      {
+        name: "STUDIO D'ARTISAN OSAKA",
+        address: "SONO Yotsubashi Building 1F, 1-11-9 Minamihorie, Nishi Ward, Osaka, 550-0015, Japan",
+      },
     ],
   },
 ] as const;
