@@ -762,6 +762,18 @@ const osakaFoodGroups = [
   },
 ] as const;
 
+const osakaShopGroups = [
+  {
+    category: "Japanese denim",
+    places: [
+      {
+        name: "MOMOTARO JEANS OSAKA",
+        address: "1-12-10 Kitahorie, Nishi Ward, Osaka, 550-0014, Japan",
+      },
+    ],
+  },
+] as const;
+
 const kyotoPlaceCoordinates: Record<string, { lat: number; lng: number }> = {
   "Kinkaku-ji": { lat: 35.0394, lng: 135.7292 },
   "Tenju-an": { lat: 35.0111, lng: 135.7921 },
@@ -1130,7 +1142,7 @@ export default function Home() {
             <p className="eyebrow">CITY BY CITY · 街のリスト</p>
             <h2>Places for later</h2>
           </div>
-          <p>Kyoto&apos;s sightseeing and food lists are taking shape, and Osaka&apos;s food guide has begun. The remaining city guides are ready for your next additions.</p>
+          <p>Kyoto&apos;s sightseeing and food lists are taking shape, and Osaka&apos;s food and shopping guides have begun. The remaining city guides are ready for your next additions.</p>
         </div>
 
         <div className="city-guide-list">
@@ -1148,13 +1160,16 @@ export default function Home() {
                   const isKyotoToDo = guide.city === "Kyoto" && section.title === "To do";
                   const isKyotoEat = guide.city === "Kyoto" && section.title === "To eat";
                   const isOsakaEat = guide.city === "Osaka" && section.title === "To eat";
+                  const isOsakaShop = guide.city === "Osaka" && section.title === "To shop";
                   const placeGroups: readonly GuideGroup[] | null = isKyotoToDo
                     ? kyotoToDoGroups
                     : isKyotoEat
                       ? nearbyKyotoFoodGroups
                       : isOsakaEat
                         ? osakaFoodGroups
-                        : null;
+                        : isOsakaShop
+                          ? osakaShopGroups
+                          : null;
 
                   return (
                     <div
