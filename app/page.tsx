@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-type City = "Tokyo" | "Shibu Onsen" | "Nagano" | "Kyoto" | "Osaka";
+type City = "Tokyo" | "Shibu Onsen" | "Kyoto" | "Osaka";
 
 type Day = {
   id: number;
@@ -495,7 +495,7 @@ const days: Day[] = [
     summary: "Leave Osaka at 8 AM, reach Shibu Onsen around 1–2 PM, leave the bags at Kokuya, visit the snow monkeys, then return for a restorative ryokan evening.",
     events: [
       { time: "07:15", title: "Check out of Meander Osaka", note: "Leave early enough to reach Shin-Osaka and board without rushing" },
-      { time: "08:00", title: "Leave Osaka for Nagano", note: "Shin-Osaka → Nagoya → Nagano · reserve the earliest practical connections and confirm the December schedule" },
+      { time: "08:00", title: "Leave Osaka for Shibu Onsen", note: "Shin-Osaka → Nagoya → Nagano · reserve the earliest practical connections and confirm the December schedule" },
       { time: "12:15", title: "Nagano Dentetsu to Yudanaka", note: "Limited express · about 45–50 minutes · exact connection TBD" },
       {
         time: "13:10",
@@ -535,10 +535,10 @@ const days: Day[] = [
     id: 8,
     date: "16",
     weekday: "WED",
-    city: "Nagano",
-    japanese: "長野",
-    title: "Slow onsen morning to Nagano City",
-    summary: "Enjoy a relaxed final morning at Kokuya, check out at 10 AM, then continue to Nagano for an easy afternoon and overnight stay.",
+    city: "Tokyo",
+    japanese: "東京",
+    title: "Slow onsen morning, then back to Tokyo",
+    summary: "Enjoy a relaxed final morning at Kokuya, check out at 10 AM, and continue directly to Tokyo for the final three-night stay.",
     events: [
       { time: "07:30", title: "Breakfast at Kokuya", note: "Start slowly and enjoy the ryokan morning" },
       { time: "08:30", title: "Final onsen & Shibu stroll", note: "Pack first, then enjoy one last bath or a quiet walk through the hot-spring town" },
@@ -552,18 +552,18 @@ const days: Day[] = [
       },
       {
         time: "11:00",
-        title: "Train to Nagano City",
-        note: "Yudanaka → Nagano Station on Nagano Dentetsu · confirm the December timetable",
+        title: "Begin the journey back to Tokyo",
+        note: "Yudanaka → Nagano Station on Nagano Dentetsu, then connect to the Hokuriku Shinkansen for Tokyo · confirm the December timetable",
         url: "https://www.nagaden-net.co.jp/snowmonkeyresorts",
         linkLabel: "TRANSPORT INFORMATION",
       },
-      { time: "12:00", title: "Lunch & leave the bags", note: "Store the luggage at the Nagano hotel if the room is not ready" },
-      { time: "13:30", title: "Easy Nagano afternoon", note: "Explore at a relaxed pace—Zenko-ji, a warm café, or the station area" },
-      { time: "15:00", title: "Check in at the Nagano hotel", note: "Hotel name and address TBD · stay near Nagano Station for an easy Tokyo departure" },
-      { time: "18:00", title: "Dinner near Nagano Station", note: "Keep the evening relaxed after the park and transfer" },
+      { time: "12:15", title: "Hokuriku Shinkansen to Tokyo", note: "Transfer at Nagano Station and continue directly to Tokyo · reserve seats once the exact connection is selected" },
+      { time: "14:00", title: "Arrive in Tokyo & drop the bags", note: "Store the luggage if the room is not ready, then settle into the final hotel" },
+      { time: "16:00", title: "Easy Tokyo afternoon", note: "Keep the first afternoon flexible for coffee, shopping, or a relaxed neighborhood walk" },
+      { time: "18:30", title: "Dinner in Tokyo", note: "Choose something close to the hotel after the travel day" },
     ],
-    stay: "Nagano City · Hotel TBD · Night 1",
-    transfer: "Shibu Onsen → Nagano",
+    stay: "Tokyo · Night 1 of 3",
+    transfer: "Shibu Onsen → Tokyo",
   },
   {
     id: 9,
@@ -571,16 +571,12 @@ const days: Day[] = [
     weekday: "THU",
     city: "Tokyo",
     japanese: "東京",
-    title: "Back to Tokyo, beautifully rested",
-    summary: "Check out of the Nagano hotel, take the Shinkansen to Tokyo, and begin the final city stay.",
+    title: "A full Tokyo day",
+    summary: "Wake up in Tokyo with a full day for the places, food, and shopping you add to the City Guide.",
     events: [
-      { time: "09:00", title: "Check out of the Nagano hotel", note: "Leave enough time to reach the Shinkansen platform without rushing" },
-      { time: "10:00", title: "Shinkansen to Tokyo", note: "Nagano → Tokyo · about 1 hr 25 min" },
-      { time: "12:00", title: "Drop bags + slow lunch", note: "Store the luggage if the Tokyo room is not ready yet" },
-      { time: "17:00", title: "Daikanyama to Shibuya", note: "Coffee, shops, and a celebratory dinner" },
+      { time: "TBD", title: "Choose the day's Tokyo plan", note: "Build the route from your To Do, Eat, and Shop lists" },
     ],
-    stay: "Tokyo · Night 1 of 2",
-    transfer: "Nagano → Tokyo",
+    stay: "Tokyo · Night 2 of 3",
   },
   {
     id: 10,
@@ -593,7 +589,7 @@ const days: Day[] = [
     events: [
       { time: "TBD", title: "Choose the day's Tokyo plan", note: "Build the route from your To Do, Eat, and Shop lists" },
     ],
-    stay: "Tokyo · Night 2 of 2",
+    stay: "Tokyo · Night 3 of 3",
   },
   {
     id: 11,
@@ -695,8 +691,7 @@ const trainLegs = [
   { from: "Tokyo", to: "Kyoto", date: "DEC 10", time: "~2H 10M", note: "Tōkaidō Shinkansen" },
   { from: "Kyoto", to: "Nara → Osaka", date: "DEC 13", time: "~1H 35M rail", note: "Kintetsu · sightseeing stop" },
   { from: "Osaka", to: "Shibu Onsen", date: "DEC 15", time: "~5H", note: "Via Nagoya + Nagano" },
-  { from: "Shibu Onsen", to: "Nagano", date: "DEC 16", time: "~1H 15M", note: "Via Yudanaka · confirm winter schedule" },
-  { from: "Nagano", to: "Tokyo", date: "DEC 17", time: "~1H 25M", note: "Hokuriku Shinkansen" },
+  { from: "Shibu Onsen", to: "Tokyo", date: "DEC 16", time: "~2H 45M", note: "Via Yudanaka + Nagano · Hokuriku Shinkansen" },
 ];
 
 const initialBookings = [
@@ -705,19 +700,17 @@ const initialBookings = [
   { id: "kyoto", label: "Kyoto hotel", detail: "Dec 10–13 · 3 nights · 542-2 Furukawachō, Higashiyama Ward, Kyoto 605-0026", done: false },
   { id: "osaka", label: "Meander Osaka", detail: "Dec 13–15 · 2 nights · 1 Chome-5-16 Motomachi, Naniwa Ward, Osaka 556-0016", done: false },
   { id: "nagano", label: "Kokuya Ryokan", detail: "Dec 15–16 · 1 night · 2200 Hirao, Yamanouchi, Shimotakai District, Nagano 381-0401", done: false },
-  { id: "nagano-city", label: "Nagano City hotel", detail: "Dec 16–17 · 1 night · hotel and address TBD", done: false },
-  { id: "tokyo2", label: "Tokyo hotel · stay 2", detail: "Dec 17–19 · 2 nights", done: false },
+  { id: "tokyo2", label: "Tokyo hotel · final stay", detail: "Dec 16–19 · 3 nights", done: false },
   { id: "return-flight", label: "Flight home", detail: "Dec 19 · Tokyo → LAX · add airport and time", done: false },
   { id: "trains", label: "Intercity trains", detail: "Reserve seats once travel times are set", done: false },
   { id: "special", label: "Special reservations", detail: "HOTEL ATLAS opens reservations about 1 month ahead; add Shibuya Sky later", done: false },
 ];
 
 const cityGuides = [
-  { city: "Tokyo", japanese: "東京", dates: "DEC 9 · 17–19", tone: "coral" },
+  { city: "Tokyo", japanese: "東京", dates: "DEC 9 · 16–19", tone: "coral" },
   { city: "Kyoto", japanese: "京都", dates: "DEC 10–13", tone: "sage" },
   { city: "Osaka", japanese: "大阪", dates: "DEC 13–15", tone: "blue" },
   { city: "Shibu Onsen", japanese: "渋温泉", dates: "DEC 15–16", tone: "gold" },
-  { city: "Nagano", japanese: "長野", dates: "DEC 16–17", tone: "plum" },
 ] as const;
 
 const guideSections = [
@@ -905,7 +898,7 @@ function googleMapsDirections(name: string, address: string) {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${name}, ${address}`)}`;
 }
 
-const cityOptions: ("All" | City)[] = ["All", "Tokyo", "Kyoto", "Osaka", "Shibu Onsen", "Nagano"];
+const cityOptions: ("All" | City)[] = ["All", "Tokyo", "Kyoto", "Osaka", "Shibu Onsen"];
 
 export default function Home() {
   const [completed, setCompleted] = useState<number[]>([]);
@@ -920,7 +913,10 @@ export default function Home() {
     const savedBookings = window.localStorage.getItem("nihon-bookings");
     const savedBeforeLeaving = window.localStorage.getItem("nihon-before-leaving");
     if (savedDays) setCompleted(JSON.parse(savedDays));
-    if (savedBookings) setBooked(JSON.parse(savedBookings));
+    if (savedBookings) {
+      const validBookingIds = new Set(initialBookings.map((booking) => booking.id));
+      setBooked(JSON.parse(savedBookings).filter((id: string) => validBookingIds.has(id)));
+    }
     if (savedBeforeLeaving) setBeforeLeavingDone(JSON.parse(savedBeforeLeaving));
   }, []);
 
@@ -1141,7 +1137,7 @@ export default function Home() {
           <strong>{progress}%</strong>
         </div>
         <div className="quick-fact"><span>次</span><div><small>NEXT UP</small><b>Haneda → Shinjuku · 3:05 PM</b></div></div>
-        <div className="quick-fact"><span>宿</span><div><small>NIGHTS</small><b>10 nights · 6 stays</b></div></div>
+        <div className="quick-fact"><span>宿</span><div><small>NIGHTS</small><b>10 nights · 5 stays</b></div></div>
       </section>
 
       <section className="itinerary-section" id="itinerary">
@@ -1354,7 +1350,7 @@ export default function Home() {
             <p className="eyebrow">MOVE WITH EASE · 鉄道</p>
             <h2>The rail plan</h2>
           </div>
-          <p>Five simple travel legs connect the whole loop.</p>
+          <p>Four simple travel legs connect the whole loop.</p>
         </div>
         <div className="train-grid">
           {trainLegs.map((leg, index) => (
@@ -1410,7 +1406,7 @@ export default function Home() {
 
       <footer>
         <div className="footer-mark"><span /> NIHON NOTES</div>
-        <p>DECEMBER 09—19 · TOKYO, KYOTO, OSAKA, SHIBU ONSEN & NAGANO</p>
+        <p>DECEMBER 09—19 · TOKYO, KYOTO, OSAKA & SHIBU ONSEN</p>
         <a href="#top">BACK TO TOP ↑</a>
       </footer>
     </main>
