@@ -221,6 +221,23 @@ h1 em { color: var(--red); font-weight: 400; }
 .schedule-row small { color: var(--muted); font-size: 11px; }
 .event-link { width: max-content; margin-top: 3px; color: var(--red); font-size: 8px; font-weight: 800; letter-spacing: .13em; }
 .event-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.arrival-guide { grid-column: 2; width: min(100%, 720px); margin-top: 8px; border: 1px solid var(--line); background: rgba(244,240,231,.72); }
+.day-details .arrival-guide > summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 16px; color: var(--ink); background: rgba(200,122,108,.1); cursor: pointer; }
+.day-details .arrival-guide > summary span { font-family: Georgia, 'Times New Roman', serif; font-size: 17px; }
+.day-details .arrival-guide > summary strong { color: var(--red); font-size: 11px; letter-spacing: .12em; }
+.day-details .arrival-guide > summary strong::after { content: "+"; display: inline-block; margin-left: 8px; font-size: 16px; line-height: 0; }
+.day-details .arrival-guide[open] > summary strong::after { content: "−"; }
+.arrival-guide-body { display: grid; gap: 18px; padding: 20px; }
+.arrival-guide-body > p { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.65; }
+.arrival-guide-body aside { padding: 14px 16px; color: #6d251f; border-left: 3px solid var(--red); background: rgba(200,122,108,.12); font-size: 14px; font-weight: 650; line-height: 1.6; }
+.arrival-guide-body > ol { display: grid; gap: 20px; margin: 0; padding-left: 24px; }
+.arrival-guide-body > ol > li { padding-left: 4px; }
+.arrival-guide-body h5 { margin: 0 0 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 18px; font-weight: 600; }
+.arrival-guide-body ul { display: grid; gap: 7px; margin: 0; padding-left: 18px; }
+.arrival-guide-body ul li { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.arrival-guide-body nav { display: flex; flex-wrap: wrap; gap: 9px; padding-top: 4px; border-top: 1px dashed var(--line); }
+.arrival-guide-body nav a { padding: 9px 11px; color: var(--red); border: 1px solid var(--line); background: var(--cream); font-size: 11px; font-weight: 800; letter-spacing: .06em; }
+.arrival-guide-body nav a:hover { border-color: var(--red); }
 .day-meta { display: grid; justify-items: end; gap: 9px; padding-top: 24px; text-align: right; }
 .day-meta b { color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
 .transfer-label { color: var(--red); font-size: 8px; font-weight: 800; letter-spacing: .13em; }
@@ -381,6 +398,11 @@ footer a { justify-self: end; }
   .day-date b { font-size: 34px; }
   .day-details { grid-column: 2; }
   .day-details h3 { font-size: 24px; }
+  .schedule-row:has(.arrival-guide) { grid-template-columns: 62px minmax(0, 1fr); }
+  .schedule-row > .arrival-guide { grid-column: 1 / -1; }
+  .day-details .arrival-guide > summary { align-items: flex-start; padding: 13px; }
+  .day-details .arrival-guide > summary strong { font-size: 10px; }
+  .arrival-guide-body { padding: 16px; }
   .guide-columns, .train-grid, .notes-grid { grid-template-columns: 1fr; }
   .guide-bucket { min-height: 185px; border-right: 0; border-bottom: 1px solid var(--line); }
   .guide-bucket:last-child { border-bottom: 0; }

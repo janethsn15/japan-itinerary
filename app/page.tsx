@@ -12,7 +12,20 @@ type Day = {
   japanese: string;
   title: string;
   summary: string;
-  events: { time: string; title: string; note?: string; url?: string; linkLabel?: string }[];
+  events: {
+    time: string;
+    title: string;
+    note?: string;
+    url?: string;
+    linkLabel?: string;
+    guide?: {
+      title: string;
+      intro: string;
+      important?: string;
+      steps: { title: string; items: string[] }[];
+      links?: { label: string; url: string }[];
+    };
+  }[];
   stay: string;
   transfer?: string;
 };
@@ -42,13 +55,64 @@ const days: Day[] = [
     events: [
       { time: "15:05", title: "Delta 7 arrives at Haneda", note: "From Los Angeles · allow 60–90 minutes for immigration and bags" },
       {
-        time: "17:00",
-        title: "Head straight to Shinjuku",
-        note: "Airport bus to Shinjuku Station West Exit is about 35 minutes; allow extra time for traffic",
-        url: "https://tokyo-haneda.com/en/access/bus/index.html",
-        linkLabel: "HANEDA ACCESS",
+        time: "16:45",
+        title: "Airport Limousine Bus to Tokyu Kabukicho Tower",
+        note: "Best arrival option for 2 people with 1 carry-on and 1 checked bag · avoids rush-hour trains and Shinjuku Station",
+        url: "https://www.tokyubus.co.jp/airport/kabukicho-haneda.html",
+        linkLabel: "OFFICIAL BUS DETAILS",
+        guide: {
+          title: "Haneda arrival instructions",
+          intro: "Use the direct bus when the wait is reasonable. Your suitcases can travel in the luggage compartment, and the Kabukicho Tower stop keeps the final walk simple.",
+          important: "Check the live departure board after customs. Current Terminal 3 departures near your arrival window are 4:45 PM and 6:45 PM. If the direct-bus wait is longer than 45 minutes, use the Busta Shinjuku backup below.",
+          steps: [
+            {
+              title: "Buy two tickets in the Terminal 3 arrivals hall",
+              items: [
+                "After immigration, customs, and baggage claim, look for the orange Airport Limousine Bus counter or ticket machines.",
+                "Choose “Tokyu Kabukicho Tower / Shinjuku Kabukicho.” The adult fare is ¥1,400 each—¥2,800 total for two people.",
+                "Buy tickets for the specific departure shown on the screen and keep them ready for boarding.",
+              ],
+            },
+            {
+              title: "Board the direct Kabukicho Tower bus",
+              items: [
+                "Follow the bus signs from the Terminal 3 arrivals level down to the 1F bus boarding area, then go to Stop 1. The direct route uses Stop 3 at Terminal 1 and Stop 4 at Terminal 2.",
+                "Give the checked suitcase—and the carry-on too, if preferred—to the attendant for tagging and under-bus storage. Keep passports, money, medication, and electronics with you.",
+                "Allow about 65–75 minutes to Tokyu Kabukicho Tower; evening traffic can add time.",
+              ],
+            },
+            {
+              title: "Walk to Shinjuku Granbell Hotel",
+              items: [
+                "Get off at Tokyu Kabukicho Tower and open the saved walking-directions link before leaving the stop.",
+                "The hotel is about 640 meters away—roughly a 7–10 minute walk—at 2-14-5 Kabukicho. Stay on the main, well-lit streets and follow the live map through Kabukicho.",
+              ],
+            },
+            {
+              title: "Backup if the direct wait exceeds 45 minutes",
+              items: [
+                "Buy two Airport Limousine Bus tickets to Shinjuku Expressway Bus Terminal (Busta Shinjuku) instead.",
+                "At Terminal 3, the Busta Shinjuku route uses Stop 3. After arrival, take a taxi to Shinjuku Granbell Hotel—usually about 10–15 minutes and roughly ¥1,000–¥1,500 depending on traffic.",
+              ],
+            },
+          ],
+          links: [
+            {
+              label: "Current timetable and fare",
+              url: "https://www.tokyubus.co.jp/airport/kabukicho-haneda.html",
+            },
+            {
+              label: "Haneda terminal bus-stop guide",
+              url: "https://www.tokyo-haneda.com/en/access/bus/index.html?tab=terminal3",
+            },
+            {
+              label: "Walking directions to the hotel",
+              url: "https://www.google.com/maps/dir/?api=1&origin=Tokyu+Kabukicho+Tower%2C+Kabukicho%2C+Shinjuku%2C+Tokyo&destination=Shinjuku+Granbell+Hotel%2C+2-14-5+Kabukicho%2C+Shinjuku%2C+Tokyo&travelmode=walking",
+            },
+          ],
+        },
       },
-      { time: "18:00", title: "Check in at the Shinjuku hotel", note: "Drop bags and keep the first-night essentials handy" },
+      { time: "18:00", title: "Check in at Shinjuku Granbell Hotel", note: "2-14-5 Kabukicho, Shinjuku, Tokyo 160-0021 · drop bags and keep the first-night essentials handy" },
       {
         time: "18:30",
         title: "Isetan Shinjuku",
@@ -637,7 +701,7 @@ const trainLegs = [
 
 const initialBookings = [
   { id: "flight", label: "Flight to Tokyo", detail: "Delta 7 · LAX Dec 8 at 10:05 AM → HND Dec 9 at 3:05 PM", done: true },
-  { id: "tokyo1", label: "Shinjuku hotel · stay 1", detail: "Dec 9–10 · 1 night · east side keeps nightlife walkable", done: false },
+  { id: "tokyo1", label: "Shinjuku Granbell Hotel", detail: "Dec 9–10 · 1 night · 2-14-5 Kabukicho, Shinjuku, Tokyo 160-0021", done: false },
   { id: "kyoto", label: "Kyoto hotel", detail: "Dec 10–13 · 3 nights · 542-2 Furukawachō, Higashiyama Ward, Kyoto 605-0026", done: false },
   { id: "osaka", label: "Meander Osaka", detail: "Dec 13–15 · 2 nights · 1 Chome-5-16 Motomachi, Naniwa Ward, Osaka 556-0016", done: false },
   { id: "nagano", label: "Kokuya Ryokan", detail: "Dec 15–16 · 1 night · 2200 Hirao, Yamanouchi, Shimotakai District, Nagano 381-0401", done: false },
@@ -1126,6 +1190,35 @@ export default function Home() {
                             </a>
                           )}
                         </div>
+                        {event.guide && (
+                          <details className="arrival-guide">
+                            <summary>
+                              <span>{event.guide.title}</span>
+                              <strong>OPEN GUIDE</strong>
+                            </summary>
+                            <div className="arrival-guide-body">
+                              <p>{event.guide.intro}</p>
+                              {event.guide.important && <aside>{event.guide.important}</aside>}
+                              <ol>
+                                {event.guide.steps.map((step) => (
+                                  <li key={step.title}>
+                                    <h5>{step.title}</h5>
+                                    <ul>
+                                      {step.items.map((item) => <li key={item}>{item}</li>)}
+                                    </ul>
+                                  </li>
+                                ))}
+                              </ol>
+                              {event.guide.links && (
+                                <nav aria-label="Arrival guide links">
+                                  {event.guide.links.map((link) => (
+                                    <a href={link.url} target="_blank" rel="noreferrer" key={link.label}>{link.label}</a>
+                                  ))}
+                                </nav>
+                              )}
+                            </div>
+                          </details>
+                        )}
                       </div>
                     ))}
                   </div>
