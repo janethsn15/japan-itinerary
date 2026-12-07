@@ -34,6 +34,8 @@ type GuidePlace = {
   name: string;
   address: string;
   placeType?: string;
+  mapQuery?: string;
+  url?: string;
   distanceKm?: number;
   categoryLabel?: string;
 };
@@ -809,6 +811,41 @@ const kyotoFoodGroups = [
 
 const osakaFoodGroups = [
   {
+    category: "Food streets",
+    places: [
+      {
+        name: "Ura Tenma Tenjin Yokocho",
+        address: "Tenma, Kita Ward, Osaka, Japan",
+        mapQuery: "Ura Tenma Tenjin Yokocho Osaka",
+      },
+    ],
+  },
+  {
+    category: "Sushi & wagyu",
+    places: [
+      {
+        name: "Oyaji Saigo no Nigiri Shinsaibashi",
+        address: "Shinsaibashi, Chuo Ward, Osaka, Japan",
+        url: "https://tabelog.com/en/osaka/A2701/A270201/27127757/",
+      },
+      {
+        name: "Wagyu Idaten",
+        address: "Osaka, Japan · open the map for the current location",
+        mapQuery: "Wagyu Idaten Osaka",
+      },
+    ],
+  },
+  {
+    category: "Kushikatsu",
+    places: [
+      {
+        name: "Kushikatsu Daruma",
+        address: "Multiple Osaka locations · choose the nearest branch",
+        mapQuery: "Kushikatsu Daruma Osaka",
+      },
+    ],
+  },
+  {
     category: "Izakaya & standing bars",
     places: [
       {
@@ -819,7 +856,148 @@ const osakaFoodGroups = [
   },
 ] as const;
 
+const osakaToDoGroups = [
+  {
+    category: "Downtown Osaka",
+    places: [
+      {
+        name: "Shinsaibashi-Suji Shopping Street",
+        address: "Shinsaibashi, Chuo Ward, Osaka, Japan",
+        placeType: "Shopping street",
+        mapQuery: "Shinsaibashi-Suji Shopping Street Osaka",
+      },
+      {
+        name: "Hozen-ji Temple",
+        address: "1 Chome-2-16 Namba, Chuo Ward, Osaka, 542-0076, Japan",
+        placeType: "Temple",
+      },
+      {
+        name: "Shinsekai",
+        address: "Ebisuhigashi, Naniwa Ward, Osaka, Japan",
+        placeType: "Neighborhood",
+        mapQuery: "Shinsekai Osaka",
+      },
+      {
+        name: "Dotonbori",
+        address: "Dotonbori, Chuo Ward, Osaka, Japan",
+        placeType: "Neighborhood",
+        mapQuery: "Dotonbori Osaka",
+      },
+    ],
+  },
+  {
+    category: "Minoh day trip",
+    places: [
+      {
+        name: "Katsuo-ji Temple",
+        address: "2914-1 Aomatani, Minoh, Osaka, 562-8508, Japan",
+        placeType: "Temple",
+      },
+    ],
+  },
+] as const;
+
 const osakaShopGroups = [
+  {
+    category: "Capsule toys",
+    places: [
+      {
+        name: "Gachapon stores",
+        address: "Shinsaibashi & Namba · choose a nearby location",
+        mapQuery: "gachapon Shinsaibashi Osaka",
+      },
+    ],
+  },
+  {
+    category: "Luxury resale & vintage",
+    places: [
+      {
+        name: "OKURA Osaka Main Store",
+        address: "2 Chome-5-3 Shinsaibashisuji, Chuo Ward, Osaka, Japan",
+        mapQuery: "OKURA Osaka Main Store",
+      },
+      {
+        name: "2nd STREET",
+        address: "Multiple Shinsaibashi locations · choose the nearest branch",
+        mapQuery: "2nd STREET Shinsaibashi Osaka",
+      },
+      {
+        name: "DAIKOKUYA",
+        address: "Osaka · open the map for the nearest branch",
+        mapQuery: "DAIKOKUYA luxury resale Osaka",
+      },
+      {
+        name: "ALLU Shinsaibashi",
+        address: "2 Chome-1-19 Shinsaibashisuji, Chuo Ward, Osaka, Japan",
+        mapQuery: "ALLU Shinsaibashi Osaka",
+      },
+      {
+        name: "GALLERY RARE Shinsaibashi",
+        address: "Shinsaibashi, Chuo Ward, Osaka, Japan",
+        mapQuery: "GALLERY RARE Shinsaibashi Osaka",
+      },
+      {
+        name: "Purchase Shop RIZ Shinsaibashi",
+        address: "Shinsaibashi, Chuo Ward, Osaka, Japan",
+        mapQuery: "Purchase Shop RIZ Shinsaibashi Osaka",
+      },
+      {
+        name: "KOMEHYO Osaka Shinsaibashi",
+        address: "Shinsaibashi, Chuo Ward, Osaka, Japan",
+        mapQuery: "KOMEHYO Osaka Shinsaibashi",
+      },
+      {
+        name: "BRAND OFF Shinsaibashi",
+        address: "Shinsaibashi, Chuo Ward, Osaka, Japan",
+        mapQuery: "BRAND OFF Shinsaibashi Osaka",
+      },
+      {
+        name: "GINZO Shinsaibashi",
+        address: "Shinsaibashi, Chuo Ward, Osaka, Japan",
+        mapQuery: "GINZO Shinsaibashi Osaka",
+      },
+      {
+        name: "BirthDay",
+        address: "Osaka · open the map for the current location",
+        mapQuery: "BirthDay vintage Osaka",
+      },
+      {
+        name: "RAGTAG Shinsaibashi",
+        address: "Shinsaibashi, Chuo Ward, Osaka, Japan",
+        mapQuery: "RAGTAG Shinsaibashi Osaka",
+      },
+      {
+        name: "AMONA Shinsaibashi",
+        address: "Shinsaibashi, Chuo Ward, Osaka, Japan",
+        mapQuery: "AMONA Shinsaibashi vintage Osaka",
+      },
+      {
+        name: "FUKU CHAN",
+        address: "Osaka · open the map for the nearest location",
+        mapQuery: "FUKU CHAN vintage Osaka",
+      },
+      {
+        name: "Tokioka Shinsaibashi",
+        address: "Shinsaibashi, Chuo Ward, Osaka, Japan",
+        mapQuery: "Tokioka Shinsaibashi Osaka",
+      },
+      {
+        name: "Hedy Osaka",
+        address: "Minami-Horie, Nishi Ward, Osaka, Japan",
+        mapQuery: "Hedy Osaka Minami Horie",
+      },
+      {
+        name: "KINDAL Amerikamura",
+        address: "Amerikamura, Chuo Ward, Osaka, Japan",
+        mapQuery: "KINDAL Amerikamura Osaka",
+      },
+      {
+        name: "ECOSTYLE Vintage Osaka Shinsaibashi",
+        address: "Shinsaibashi, Chuo Ward, Osaka, Japan",
+        mapQuery: "ECOSTYLE Vintage Osaka Shinsaibashi",
+      },
+    ],
+  },
   {
     category: "Japanese denim",
     places: [
@@ -896,6 +1074,14 @@ function distanceBetweenKm(
 
 function googleMapsDirections(name: string, address: string) {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${name}, ${address}`)}`;
+}
+
+function guidePlaceLink(place: GuidePlace) {
+  if (place.url) return place.url;
+  if (place.mapQuery) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.mapQuery)}`;
+  }
+  return googleMapsDirections(place.name, place.address);
 }
 
 const cityOptions: ("All" | City)[] = ["All", "Tokyo", "Kyoto", "Osaka", "Shibu Onsen"];
@@ -1235,7 +1421,7 @@ export default function Home() {
             <p className="eyebrow">CITY BY CITY · 街のリスト</p>
             <h2>Places for later</h2>
           </div>
-          <p>Kyoto&apos;s sightseeing and food lists are taking shape, and Osaka&apos;s food and shopping guides have begun. The remaining city guides are ready for your next additions.</p>
+          <p>Kyoto&apos;s sightseeing and food lists are taking shape, and Osaka&apos;s sightseeing, food, and shopping lists are now loaded. The remaining city guides are ready for your next additions.</p>
         </div>
 
         <div className="city-guide-list">
@@ -1252,17 +1438,20 @@ export default function Home() {
                 {guideSections.map((section) => {
                   const isKyotoToDo = guide.city === "Kyoto" && section.title === "To do";
                   const isKyotoEat = guide.city === "Kyoto" && section.title === "To eat";
+                  const isOsakaToDo = guide.city === "Osaka" && section.title === "To do";
                   const isOsakaEat = guide.city === "Osaka" && section.title === "To eat";
                   const isOsakaShop = guide.city === "Osaka" && section.title === "To shop";
                   const placeGroups: readonly GuideGroup[] | null = isKyotoToDo
                     ? kyotoToDoGroups
                     : isKyotoEat
                       ? nearbyKyotoFoodGroups
-                      : isOsakaEat
-                        ? osakaFoodGroups
-                        : isOsakaShop
-                          ? osakaShopGroups
-                          : null;
+                      : isOsakaToDo
+                        ? osakaToDoGroups
+                        : isOsakaEat
+                          ? osakaFoodGroups
+                          : isOsakaShop
+                            ? osakaShopGroups
+                            : null;
 
                   return (
                     <div
@@ -1305,10 +1494,10 @@ export default function Home() {
                               <ul>
                                 {group.places.map((place) => (
                                   <li key={place.name}>
-                                    <a href={googleMapsDirections(place.name, place.address)} target="_blank" rel="noreferrer">
+                                    <a href={guidePlaceLink(place)} target="_blank" rel="noreferrer">
                                       <b>{place.name}</b><span aria-hidden="true">↗</span>
                                     </a>
-                                    {isKyotoToDo && place.placeType && (
+                                    {(isKyotoToDo || isOsakaToDo) && place.placeType && (
                                       <span className="place-type">{place.placeType}</span>
                                     )}
                                     <small>{place.address}</small>
